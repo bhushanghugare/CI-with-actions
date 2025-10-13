@@ -19,6 +19,20 @@ In this course, you will:
 4. Investigate and fix a failed test
 5. Enforce tests to pass before merging code changes
 
+## Troubleshooting and Notes
+
+> If Mona (the GitHub Learning Lab bot) does not progress to the next step even after completing all instructions, here are some steps that helped:
+
+- **Make sure your workflows trigger properly**: Create a branch. Mona and the workflows are set to respond to `pull_request`, not just `push`.
+- **Set the correct permissions** for coverage reporting:
+  ```yaml
+  
+  permissions:
+    contents: write
+    pull-requests: write
+  
+- **Open a Pull Request**: The branch you already create to main
+  
 ### How to start this exercise
 
 Simply copy the exercise to your account, then give your favorite Octocat (Mona) **about 20 seconds** to prepare the first lesson, then **refresh the page**.
