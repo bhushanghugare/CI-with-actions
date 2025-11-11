@@ -19,7 +19,7 @@ def test_area_of_circle_positive_radius():
     result = area_of_circle(radius)
 
     # Assert
-    assert abs(result - 3.14159) < 1e-5
+    assert result == pytest.approx(3.14159, rel=1e-5)
 
 
 def test_area_of_circle_zero_radius():
@@ -68,3 +68,39 @@ def test_get_nth_fibonacci_ten():
 
     # Assert
     assert result == 55
+
+
+def test_area_of_circle_negative():
+    """Test that negative radius raises ValueError."""
+    with pytest.raises(ValueError):
+        area_of_circle(-1)
+
+
+def test_get_nth_fibonacci_negative():
+    """Test that negative n raises ValueError."""
+    with pytest.raises(ValueError):
+        get_nth_fibonacci(-1)
+
+
+def test_area_of_circle_float_radius():
+    """Test with a float radius."""
+    # Arrange
+    radius = 2.5
+
+    # Act
+    result = area_of_circle(radius)
+
+    # Assert
+    assert result == pytest.approx(19.634954, rel=1e-5)
+
+
+def test_get_nth_fibonacci_larger_value():
+    """Test with a larger Fibonacci number."""
+    # Arrange
+    n = 20
+
+    # Act
+    result = get_nth_fibonacci(n)
+
+    # Assert
+    assert result == 6765
